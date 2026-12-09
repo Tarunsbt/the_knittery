@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Customer Love | The Knittery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+  <div class="confetti confetti-one">✿</div><div class="confetti confetti-two">✦</div><div class="confetti confetti-three">♡</div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="" onerror="this.style.display='none'"><span>The <em>Knittery</em></span></a>
+    <a class="back-link" href="index.html">← Back to shop</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-sticker sticker-left">made by hand ✿</div><div class="hero-sticker sticker-right">a little love ♡</div>
+      <p class="eyebrow"><span>✦</span> A little note from you <span>✦</span></p>
+      <h1>Made with love,<br><i>reviewed with love.</i></h1>
+      <p class="hero-copy">Every stitch has a story. Tell us how your little piece of handmade happiness made you feel!</p>
+      <a class="hero-cta" href="#share-review">Share your experience <span>↓</span></a>
+      <div class="flower-row" aria-hidden="true"><span class="flower flower-pink">✿</span><span class="flower flower-yellow">✿</span><span class="flower flower-purple">✿</span><span class="flower flower-mint">✿</span><span class="flower flower-orange">✿</span></div>
+    </section>
+    <section class="review-layout" id="share-review">
+      <div class="form-intro">
+        <span class="mini-label">YOUR TURN, CUSTOMER BESTIE!</span>
+        <h2>Leave a little<br><i>happy note.</i></h2>
+        <p>Your feedback helps this tiny handmade business grow. A sentence or two is more than enough.</p>
+        <div class="tiny-note"><span>🧶</span><span>Thank you for supporting handmade!</span></div>
+      </div>
+      <form class="review-form" id="reviewForm">
+        <div class="form-heading"><div><span class="form-kicker">THE KNITTERY · CUSTOMER NOTES</span><h2>Share your review <span>♡</span></h2></div><span class="form-flower" aria-hidden="true">✿</span></div>
+        <label for="customerName">Your name <b>*</b></label>
+        <input id="customerName" name="customerName" type="text" maxlength="60" placeholder="What should we call you?" required>
+        <label for="productName">What did you buy? <b>*</b></label>
+        <input id="productName" name="productName" type="text" maxlength="100" placeholder="e.g. Sunflower bouquet" required>
+        <label>Your rating <b>*</b></label>
+        <div class="stars" role="radiogroup" aria-label="Choose a rating">
+          <button type="button" class="star" data-rating="1" aria-label="1 star">★</button><button type="button" class="star" data-rating="2" aria-label="2 stars">★</button><button type="button" class="star" data-rating="3" aria-label="3 stars">★</button><button type="button" class="star" data-rating="4" aria-label="4 stars">★</button><button type="button" class="star" data-rating="5" aria-label="5 stars">★</button><span class="rating-hint" id="ratingHint">Tap to rate</span>
+        </div>
+        <input type="hidden" id="rating" name="rating" required>
+        <label for="reviewText">Your review <b>*</b></label>
+        <textarea id="reviewText" name="reviewText" rows="3" maxlength="240" placeholder="A few words about your handmade order..." required></textarea>
+        <div class="char-count"><span id="charCount">0</span>/240</div>
+        <label for="productPhoto">Add a photo <span class="optional">(optional)</span></label>
+        <label class="upload-box" for="productPhoto"><input id="productPhoto" name="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="upload-icon">＋</span><span><strong>Choose a product photo</strong><small>JPG, PNG or WEBP · up to 5 MB</small></span></label>
+        <div class="photo-preview-wrap" id="photoPreviewWrap" hidden><img id="photoPreview" alt="Selected product preview"><button type="button" id="removePhoto" class="remove-photo">Remove photo ×</button></div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="submit-btn" type="submit" id="submitBtn">Send some love <span>♡</span></button>
+        <p class="privacy-note">Your review will appear on our customer wall as soon as you submit it.</p>
+      </form>
+    </section>
+    <section class="wall-section" id="customer-notes">
+      <div class="wall-heading"><span class="mini-label">KIND WORDS, HONEST FEEDBACK</span><h2>Our customer <i>wall of love.</i></h2><p>Every experience matters. Thank you for sharing yours!</p></div>
+      <div class="review-grid" id="reviewGrid"><div class="empty-state" id="emptyState"><span>🌼</span><h3>Your note could be the first!</h3><p>Customer reviews will bloom here.</p></div></div>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="index.html">The Knittery</a><p>Woven with love, one stitch at a time. 🧶</p><a href="https://instagram.com/the__knittery" target="_blank" rel="noopener">@the__knittery</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="reviews.js"></script>
+</body>
+</html>
